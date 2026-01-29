@@ -1,5 +1,4 @@
-Syllabus
-### [EPP 531 Syllabus](https://drive.google.com/file/d/1IfzHiGYTwnDr-Q0GN9ud67DTT1slZqr6/view?usp=sharing)
+### [PBGG 8900 Syllabus](https://outlookuga-my.sharepoint.com/:b:/g/personal/lky52434_uga_edu/IQDqPqhZFV1RQpSZL2OX2JeHAeIGvccGXE2xMNzDd7LZCVk?e=Zkv8nG)
 
 # Course Description
 
