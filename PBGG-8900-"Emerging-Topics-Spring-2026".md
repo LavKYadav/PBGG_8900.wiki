@@ -5,7 +5,7 @@
 | Course Schedule | Outline |  Slides & Labs |Recordings |
 | --- | --- | --- | --- |
 | 1/14/2026 | Introduction |  |  |
-| 1/16/2026 | GACRC Training |  | [GACRC_Recording](https://outlookuga-my.sharepoint.com/:v:/g/personal/lky52434_uga_edu/IQBQTDsqq7j0Tad_rVofoCBKATfDEGz-xK5pduIH7OSJnfA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=ZiehmA) |
+| 1/16/2026 | GACRC Training | [GACRC Resources](https://wiki.gacrc.uga.edu/wiki/Georgia_Advanced_Computing_Resource_Center) | [GACRC_Recording](https://outlookuga-my.sharepoint.com/:v:/g/personal/lky52434_uga_edu/IQBQTDsqq7j0Tad_rVofoCBKATfDEGz-xK5pduIH7OSJnfA?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=ZiehmA) |
 | Module 1 |
 | 1/21/2026 | Introduction to Plant Genomics | [M1_Slides_1](https://drive.google.com/file/d/1cV549YhV3gEJzCD9sdEbRA98TY-stXTD/view?usp=sharing) |
 | 1/23/2026 | Introduction to Biological Computing | [M1_Slides_2](https://drive.google.com/file/d/1dSM5sFBIphUG4VT9wAIYDvgx8H9Zuxyc/view?usp=sharing) |
