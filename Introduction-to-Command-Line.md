@@ -1,4 +1,4 @@
-## [Command Line Slides](https://outlookuga-my.sharepoint.com/:b:/g/personal/lky52434_uga_edu/IQAyOsMPvKMIRYsdsjtpAKPSAasrtFot3rFtwyQ1RtjsTEw?e=fTGB3n)
+## [Command Line Slides](https://outlookuga-my.sharepoint.com/:b:/g/personal/lky52434_uga_edu/IQAyOsMPvKMIRYsdsjtpAKPSAasrtFot3rFtwyQ1RtjsTEw?e=4m4Ns4)
 
 This lab is designed to practice basic Unix commands and prepare students for shell scripting in the upcoming classes.
 
