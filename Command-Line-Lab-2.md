@@ -24,7 +24,7 @@ https://www.arabidopsis.org/api/download-files/download?filePath=Genes/TAIR10_ge
 ```
 curl -o zebrafish.1.protein.faa.gz -L https://osf.io/68mgf/download
 ```
-### 7. Make database for blast.
+### 7. Make database for blast. [Sapelo2 link](https://wiki.gacrc.uga.edu/wiki/BLAST_Databases-Sapelo2)
 
 ### 8. Run blast to compare "mgProteome.fasta" peptide sequence to Zebrafish database.
 ```
