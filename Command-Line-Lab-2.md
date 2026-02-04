@@ -2,7 +2,7 @@
 
 ### 1. Download the Arabidopsis Genome.
 ```
-https://www.arabidopsis.org/download_files/Genes/TAIR10_genome_release/TAIR10_chromosome_files/TAIR10_chr_all.fas.gz
+https://www.arabidopsis.org/api/download-files/download?filePath=Genes/TAIR10_genome_release/TAIR10_chromosome_files/TAIR10_chr_all.fas.gz
 ```
 ### 2. Unzip/Decompress the file,
 
