@@ -25,6 +25,9 @@ This lab is designed to practice basic Unix commands and prepare students for sh
 ### 11. Download the data onto your computer.
 
 ### 12. Import the file to the current working directory.
+```
+cp /work/pbgg8900/instructor_data/mgGenes.txt .
+```
 
 ### 13. Give read write and execute permission to the file.
 
