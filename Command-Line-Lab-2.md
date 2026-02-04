@@ -27,6 +27,9 @@ curl -o zebrafish.1.protein.faa.gz -L https://osf.io/68mgf/download
 ### 7. Make database for blast.
 
 ### 8. Run blast to compare "mgProteome.fasta" peptide sequence to Zebrafish database.
+```
+cp /work/pbgg8900/instructor_data/mgProteome.fasta .
+```
 
 ### 9. Discuss the results.
 
