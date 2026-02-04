@@ -10,10 +10,12 @@ https://www.arabidopsis.org/api/download-files/download?filePath=Genes/TAIR10_ge
 
 ### 4. Count the number of chromosomes.
 
-### 5. Download the Protein Sequences.
+### 5. Count the number of A, T, G & C.
 ```
-https://www.arabidopsis.org/download_files/Sequences/Araport11_blastsets/Araport11_pep_20220914.gz
+
 ```
+# Homework
+
 ## Introduction to Blast.
 
 ### 6. Loading the program "Blast"
