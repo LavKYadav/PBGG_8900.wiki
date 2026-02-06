@@ -13,6 +13,6 @@
 | 1/30/2026 | Introduction to Command Line 1 | [M1_Lab 1](https://github.com/LavKYadav/PBGG_8900/wiki/Introduction-to-Command-Line) | [M1_Recording_3](https://outlookuga-my.sharepoint.com/:v:/g/personal/lky52434_uga_edu/IQCsPonzrLg0SqkUHOOhbUahAXcAbuo9ncHoxva2aj8cKk0?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=WXVNYI) |
 | 2/04/2026 | Introduction of Command Line 2 | [M1_Lab 2](https://github.com/LavKYadav/PBGG_8900/wiki/Command-Line-Lab-2) | [M1_Recording_4](https://outlookuga-my.sharepoint.com/:v:/g/personal/lky52434_uga_edu/IQBBjYh8pbqwTb1IJCGZufIrAUw5IY6YUJxx9xVRxoe4NTU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=ukPUnq) |
 | Module 2 |
-| 2/06/2026 | Introduction |  |  |
+| 2/06/2026 | DNA and RNA | M2_Slides_1 | M1_Recording_4 |
 
 
