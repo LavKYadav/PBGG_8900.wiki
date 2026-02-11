@@ -14,5 +14,5 @@
 | 2/04/2026 | Introduction of Command Line 2 | [M1_Lab 2](https://github.com/LavKYadav/PBGG_8900/wiki/Command-Line-Lab-2) | [M1_Recording_4](https://outlookuga-my.sharepoint.com/:v:/g/personal/lky52434_uga_edu/IQBBjYh8pbqwTb1IJCGZufIrAUw5IY6YUJxx9xVRxoe4NTU?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=ukPUnq) |
 | Module 2 |
 | 2/06/2026 | DNA and RNA | [M2_Slides_1](https://outlookuga-my.sharepoint.com/:b:/g/personal/lky52434_uga_edu/IQB5DacabPpkTKvuW42R9tNDAaNCwzrYNhOWdBvfrq0QHIA?e=Pe0ajd) | [M1_Recording_4](https://outlookuga-my.sharepoint.com/:v:/g/personal/lky52434_uga_edu/IQC-hrQYtTllQb9Szb5_-8EZAeycTR4xzuwqDqV-uqk3d44?nav=eyJyZWZlcnJhbEluZm8iOnsicmVmZXJyYWxBcHAiOiJPbmVEcml2ZUZvckJ1c2luZXNzIiwicmVmZXJyYWxBcHBQbGF0Zm9ybSI6IldlYiIsInJlZmVycmFsTW9kZSI6InZpZXciLCJyZWZlcnJhbFZpZXciOiJNeUZpbGVzTGlua0NvcHkifX0&e=X3SyCD) |
-| 2/11/2026 | DNA and RNA | [M2_Slides_1]() | [M1_Recording_4]() |
+| 2/11/2026 | DNA and RNA | [M2_Slides_2]() | [M1_Recording_5]() |
 
