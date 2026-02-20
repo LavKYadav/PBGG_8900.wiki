@@ -12,11 +12,7 @@ interact -c 4 --mem=40g
 ## 3. Copy the subset datasets from the instructors folder.
 ### * Pacbio subset data from Genome_Assembly_Data folder
 ``````
-singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py \
-                                          sampleqc \ 
-                                          -x pb-sequel \
-                                          -o longqc_output \
-                                          subset_SRR29286022.fastq
+singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py sampleqc -x pb-sequel -o longqc_output subset_SRR29286022.fastq
 ``````
 
 ### * Jellyfish datasets from Jellyfish folder
