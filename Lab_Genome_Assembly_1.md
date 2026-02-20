@@ -15,6 +15,7 @@ singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py sampleqc -x
 
 ### * Jellyfish datasets from Jellyfish folder
 ```
+ml Jellyfish/2.3.1-GCC-13.3.0
 jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads.jf
 jellyfish histo reads.jf > reads.histo
 
