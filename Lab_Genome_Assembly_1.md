@@ -1,3 +1,5 @@
+# [Sample LongQC Report](https://outlookuga-my.sharepoint.com/:u:/g/personal/lky52434_uga_edu/IQDFG2MDV0pcTp8id6KCvan3ASBMvnP6gFYBXVKMjW7HQsY?e=GsCeTr)
+
 # Jellyfish & Genomescope
 
 ## 1. Make 2 new folders named: LongQC and Jellyfish
