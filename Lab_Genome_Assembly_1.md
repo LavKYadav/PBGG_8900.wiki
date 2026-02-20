@@ -5,8 +5,8 @@
 ## 2. Get into interactive mode
 
 ## 3. Copy the subset datasets from the instructors folder.
-###       * Pacbio subset data from Genome_Assembly_Data folder
-###       * Jellyfish datasets from Jellyfish folder
+### * Pacbio subset data from Genome_Assembly_Data folder
+### * Jellyfish datasets from Jellyfish folder
 
 ## 4. Run longqc on subset Pacbio dataset
 
