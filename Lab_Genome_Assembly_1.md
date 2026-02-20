@@ -15,3 +15,11 @@
 ## 6. Export the .histo file onto your local computer.
 
 ## 7. Navigate to [Genomescope](http://genomescope.org/)
+
+
+# Homework
+Run Genomescope on Illumina data of Cherokee Rose
+```
+Path to dataset
+/work/pbgg8900/instructor_data/Genome_Assembly_Data/Illumina_Data
+```
