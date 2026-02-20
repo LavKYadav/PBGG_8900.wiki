@@ -18,7 +18,7 @@
 
 
 # Homework
-Run Genomescope on Illumina data of Cherokee Rose
+## Run Genomescope on Illumina data of Cherokee Rose
 ```
 Path to dataset
 /work/pbgg8900/instructor_data/Genome_Assembly_Data/Illumina_Data
