@@ -1,17 +1,17 @@
 # Jellyfish & Genomescope
 
-## Make 2 new folders named: LongQC and Jellyfish
+## 1. Make 2 new folders named: LongQC and Jellyfish
 
-## Get into interactive mode
+## 2. Get into interactive mode
 
-## Copy the subset datasets from the instructors folder.
-* Pacbio subset data from Genome_Assembly_Data folder
-* Jellyfish datasets from Jellyfish folder
+## 3. Copy the subset datasets from the instructors folder.
+      * Pacbio subset data from Genome_Assembly_Data folder
+      * Jellyfish datasets from Jellyfish folder
 
-## Run longqc on subset Pacbio dataset
+## 4. Run longqc on subset Pacbio dataset
 
-## Run Jellyfish on the subset illumina dataset.
+## 5. Run Jellyfish on the subset illumina dataset.
 
-## Export the .histo file onto your local computer.
+## 6. Export the .histo file onto your local computer.
 
-## Navigate to [Genomescope](http://genomescope.org/)
+## 7. Navigate to [Genomescope](http://genomescope.org/)
