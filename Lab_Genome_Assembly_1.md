@@ -3,6 +3,9 @@
 ## 1. Make 2 new folders named: LongQC and Jellyfish
 
 ## 2. Get into interactive mode
+```
+interact -c 4 --mem=40g
+```
 
 ## 3. Copy the subset datasets from the instructors folder.
 ### * Pacbio subset data from Genome_Assembly_Data folder
@@ -11,6 +14,11 @@ singularity exec /apps/singularity-images/longqc_1.2.1.sif longQC.py sampleqc -x
 ``````
 
 ### * Jellyfish datasets from Jellyfish folder
+```
+jellyfish count -C -m 19 -s 1000000000 *.fastq -o reads.jf
+jellyfish histo reads.jf > reads.histo
+
+```
 
 ## 4. Run longqc on subset Pacbio dataset
 
