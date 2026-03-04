@@ -10,7 +10,8 @@ mkdir Raw_Data, Analysis, Results
 ## Step 2: Copy the subset dataset into your folders.
 ```
 cp /work/pbgg8900/instructor_data/Genome_Assembly_Data/Pacbio_Data/subset_SRR29286022.fastq .
-
+cp 
+/work/pbgg8900/instructor_data/Genome_Assembly_Data/Hi-C_Data/subset*.fastq .
 ```
 ## Step 3: Soft link the dataset into your working directory.
 ```
