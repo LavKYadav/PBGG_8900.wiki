@@ -38,3 +38,4 @@ stats.sh Hifiasm_output.bp.p_ctg.fasta > Hifiasm_output.bp.p_ctg.stats.txt
 ```
 
 # Homework: Repeat the above steps with Hi-C files being used in for Hifiasm assembly.
+# Optional Homework: Run Hifiasm assembly with actual dataset.
