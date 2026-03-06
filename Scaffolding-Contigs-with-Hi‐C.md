@@ -29,7 +29,7 @@ cd ..
 
 ml Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9
 
-bash /pickett_shared/software/juicer-1.6/CPU/juicer.sh \
+juicer.sh \
         -g Hifiasm_output.bp.p_ctg \
         -D /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/CPU/ \
         -z ./references/Hifiasm_output.bp.p_ctg.fasta \
