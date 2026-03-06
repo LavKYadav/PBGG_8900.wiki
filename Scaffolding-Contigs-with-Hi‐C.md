@@ -3,9 +3,9 @@
 mkdir Juicer
 cd Juicer/
 
-#Hap 1
-mkdir hap1
-cd hap1/
+# Primary
+mkdir Primary
+cd Primary
 
 mkdir references
 cd references/
