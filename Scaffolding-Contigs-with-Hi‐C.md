@@ -9,30 +9,28 @@ cd hap1/
 
 mkdir references
 cd references/
-ln -s </pwd/sassafrass_hap1.p_ctg.fasta> .
+cp </pwd/Hifiasm_output.bp.p_ctg.fasta> .
 
 spack load /be6uuqp
-bwa index sassafrass_hap1.p_ctg.fasta
+bwa index Hifiasm_output.bp.p_ctg.fasta
 cd ..
 
 mkdir restriction_sites
 cd restriction_sites/
-python /pickett_shared/software/juicer-1.6/misc/generate_site_positions.py DpnII sassafrass_hap1.p_ctg ../references/sassafrass_hap1.p_ctg.fasta
-awk 'BEGIN{OFS="\t"}{print $1, $NF}' sassafrass_hap1.p_ctg_DpnII.txt > sassafrass_hap1.p_ctg_DpnII.chrom.sizes
+python /pickett_shared/software/juicer-1.6/misc/generate_site_positions.py DpnII Hifiasm_output.bp.p_ctg ../references/Hifiasm_output.bp.p_ctg.fasta
+awk 'BEGIN{OFS="\t"}{print $1, $NF}' Hifiasm_output.bp.p_ctg_DpnII.txt > Hifiasm_output.bp.p_ctg_DpnII.chrom.sizes
 cd ..
 
 mkdir fastq
 cd fastq/
-ln -s /path_to/salbidum01_1334141_S3HiC_R1.fastq.gz .
-ln -s /path_to/salbidum01_1334141_S3HiC_R2.fastq.gz .
+cp /path_to/subset_SRR29288224_R1.fastq .
+cp /path_to/subset_SRR29288224_R2.fastq .
 cd ..
 
 bash /pickett_shared/software/juicer-1.6/CPU/juicer.sh \
-        -g sassafrass_hap1.p_ctg \
-        -D /pickett_shared/software/juicer-1.6/CPU/ \
-        -t 10 \
-        -d /path_to/Juicer/hap1/ \
-        -z ./references/sassafrass_hap1.p_ctg.fasta \
-        -p ./restriction_sites/sassafrass_hap1.p_ctg_DpnII.chrom.sizes \
-        -y ./restriction_sites/sassafrass_hap1.p_ctg_DpnII.txt
+        -g Hifiasm_output.bp.p_ctg \
+        -D /apps/eb/Juicer/1.6-foss-2022a-CUDA-11.7.0-juicebox-1.9.9/CPU/ \
+        -z ./references/Hifiasm_output.bp.p_ctg.fasta \
+        -p ./restriction_sites/Hifiasm_output.bp.p_ctg_DpnII.chrom.sizes \
+        -y ./restriction_sites/Hifiasm_output.bp.p_ctg_DpnII.txt
 ```
