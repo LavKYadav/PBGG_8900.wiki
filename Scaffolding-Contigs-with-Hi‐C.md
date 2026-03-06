@@ -36,3 +36,10 @@ juicer.sh \
         -p ./restriction_sites/Hifiasm_output.bp.p_ctg_DpnII.chrom.sizes \
         -y ./restriction_sites/Hifiasm_output.bp.p_ctg_DpnII.txt
 ```
+
+## Result
+```
+Output is in the /aligned folder with named inter.hic
+
+This file will be uploaded in the Juicebox for further analysis.
+```
