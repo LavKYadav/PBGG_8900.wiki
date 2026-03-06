@@ -1,4 +1,4 @@
-## 9. Juicer
+## Juicer
 ```
 mkdir Juicer
 cd Juicer/
