@@ -40,7 +40,7 @@ juicer.sh \
 
 ## Result
 ```
-Output is in the /aligned folder with named inter.hic
+Output is in the /aligned folder with named aligned/inter.hic and aligned/merged_nodups.txt
 
 This file will be uploaded in the Juicebox for further analysis.
 ```
