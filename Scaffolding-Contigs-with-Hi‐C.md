@@ -11,7 +11,7 @@ mkdir references
 cd references/
 cp </pwd/Hifiasm_output.bp.p_ctg.fasta> .
 
-spack load /be6uuqp
+ml BWA/0.7.18-GCCcore-13.3.0
 bwa index Hifiasm_output.bp.p_ctg.fasta
 cd ..
 
