@@ -43,3 +43,8 @@ Output is in the /aligned folder with named inter.hic
 
 This file will be uploaded in the Juicebox for further analysis.
 ```
+
+## Homework
+```
+Repeat above steps with Hap1 and Hap2 and update on Github.
+```
