@@ -22,14 +22,14 @@ run-asm-pipeline.sh Hifiasm_output.bp.p_ctg.fasta merged_nodups.txt
 Juicebox Documentation
 ```
 https://github.com/aidenlab/Juicebox
-```
+
 [Juicebox Tutorial](https://www.youtube.com/watch?v=Nj7RhQZHM18)
 
 ### Save the new assembly (FASTA Format) after the Juicebox correction and run 3D-DNA again for  updated assemblies.
 
 
 ## Step 9: Accessing Completeness BUSCO
-```
+
 BUSCO [Slides](https://docs.google.com/presentation/d/1afYRKdutXpOfN3kmAaoKp_Og9Gvs38PZ3p2UXhvOrb0/edit?usp=sharing)
 
 ```
