@@ -1,4 +1,4 @@
-## 10. 3D-DNA
+## Step 8: 3D-DNA
 
 Create new folder
 ```
