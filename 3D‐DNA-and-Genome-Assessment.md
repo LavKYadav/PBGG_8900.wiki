@@ -17,19 +17,6 @@ ml 3D-DNA/201008-foss-2023a-Python-2.7.18
 
 run-asm-pipeline.sh Hifiasm_output.bp.p_ctg.fasta merged_nodups.txt
 
-```
-Finalize 3D-DNA
-```
-bash /pickett_shared/software/3d-dna-201008/finalize/finalize-output-w-stats.sh \
-        -c 12 \ #no. of chromosomes
-        -s 15000 \ #tiny_thresholds
-        -l Your_Assembly \
-        Your_Assembly.final.cprops \
-        Your_Assembly.final.asm \
-        Your_Assembly.final.fasta \
-        final \
-        >& Your_Assembly.3d_dna_final.out
-```
 
 ## Download Final .hic and .assembly files for Juicebox
 Juicebox Documentation
@@ -38,20 +25,32 @@ https://github.com/aidenlab/Juicebox
 ```
 [Juicebox Tutorial](https://www.youtube.com/watch?v=Nj7RhQZHM18)
 
-### Optional Step _(on case by case basis)_
+### Save the new assembly (FASTA Format) after the Juicebox correction and run 3D-DNA again for  updated assemblies.
+
+
+## Step 9: Accessing Completeness BUSCO
 ```
-bash /pickett_shared/software/3d-dna-201008/run-asm-pipeline-post-review.sh -r \
-Your_Assembly.final.review.assembly \
-Your_Assembly.fasta \
-merged_nodups.txt
+BUSCO [Slides](https://docs.google.com/presentation/d/1afYRKdutXpOfN3kmAaoKp_Og9Gvs38PZ3p2UXhvOrb0/edit?usp=sharing)
+
 ```
 
-## 11. Accessing Completeness
 ```
-Run BUSCO on your new Genome Assembly
+mkdir Busco
+cd Busco
 ```
 
-## 12. SyRi: Visualizing the genome
+### Symbolically link the fasta file to the current directory
+```
+mv <path to file.fasta> .
+```
+Run BUSCO
+```
+ml BUSCO/5.8.3-foss-2023a
+
+busco -i Hifiasm_output.bp.p_ctg.fasta -m genome -l embryophyta -c 5 -o busco_results
+```
+
+## Step 10: SyRi: Visualizing the genome
 Make new directory
 ```
 mkdir Syri
@@ -104,17 +103,7 @@ conda deactivate
 
 
 ## 6. BUSCO Analysis
-BUSCO [Slides](https://docs.google.com/presentation/d/1afYRKdutXpOfN3kmAaoKp_Og9Gvs38PZ3p2UXhvOrb0/edit?usp=sharing)
 
-```
-mkdir Busco
-cd Busco
-```
-
-### Symbolically link the fasta file to the current directory
-```
-mv <path to file.fasta> .
-```
 
 ### Check if BUSCO is loaded by singualirity
 ```
