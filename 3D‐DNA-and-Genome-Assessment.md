@@ -10,17 +10,13 @@ Link the Fasta and Juicer output.
 ln -s Path_to/Juicer/aligned/merged_nodups.txt .
 ln -s Path_to/Juicer/references/*fasta .
 ```
-Load Parallel
-```
-spack load /acgsl7y
-```
+
 Run 3D-DNA
 ```
-bash /pickett_shared/software/3d-dna-201008/run-asm-pipeline.sh Your_Assembly.fasta merged_nodups.txt
+ml 3D-DNA/201008-foss-2023a-Python-2.7.18
 
-or
+run-asm-pipeline.sh Hifiasm_output.bp.p_ctg.fasta merged_nodups.txt
 
-bash /pickett_shared/software/3d-dna-201008/run-asm-pipeline.sh --editor-repeat-coverage 8 --editor-coarse-resolution 50000 --editor-coarse-region 250000 Your_Assembly.fasta merged_nodups.txt
 ```
 Finalize 3D-DNA
 ```
