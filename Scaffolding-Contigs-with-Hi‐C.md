@@ -1,4 +1,4 @@
-## Juicer
+## Step 7: Juicer
 ```
 mkdir Juicer
 cd Juicer/
