@@ -32,7 +32,6 @@ https://github.com/aidenlab/Juicebox
 
 BUSCO [Slides](https://docs.google.com/presentation/d/1afYRKdutXpOfN3kmAaoKp_Og9Gvs38PZ3p2UXhvOrb0/edit?usp=sharing)
 
-```
 
 ```
 mkdir Busco
