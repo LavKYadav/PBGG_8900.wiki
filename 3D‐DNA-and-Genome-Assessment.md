@@ -100,16 +100,3 @@ conda deactivate
 ```
 
 
-
-## 6. BUSCO Analysis
-
-
-### Check if BUSCO is loaded by singualirity
-```
-singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco --help
-```
-
-### Run BUSCO
-```
-singularity exec -B $PWD /sphinx_local/images/ezlabgva-busco-v5.6.1_cv1.img busco -i Genome.fasta -m genome -l embryophyta -c 5 -o busco_results
-```
