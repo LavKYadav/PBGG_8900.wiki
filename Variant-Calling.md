@@ -121,3 +121,5 @@ gatk HaplotypeCaller \
         -I Final_SRR7774156_sorted_dup_reads.bam \
         -O Final_SRR7774156_Variant_raw.vcf
 ```
+
+## Homework: Run the whole thing with your numbered file and update on Github Wiki
