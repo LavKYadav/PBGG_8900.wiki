@@ -31,16 +31,16 @@ bwa mem Tcacao_523_v2.Chrom.0.fa trimmed_R1.fastq trimmed_R2.fastq | samtools vi
 ```
 ## Homework: Convert BAM file to SAM  and also find out what percentage of your reads mapped.
 
-## Step 6: Make a new folder for GATK and copy the .bam file in it.
+## Step 7: Make a new folder for GATK and copy the .bam file in it.
 ```
 mkdir 5_GATK
 cp /work/pbgg8900/instructor_data/mapped_SRR7774156_sorted.bam
 ```
-## Step 7: Lets look at the percentage of mapped reads
+## Step 8: Lets look at the percentage of mapped reads
 ```
 samtools flagstat mapped_SRR7774156_sorted.bam > mapped_SRR7774156_sorted.stats
 ```
-## Step 8: Adding Read Groups
+## Step 9: Adding Read Groups
 Now, that we have created a sorted BAM file, we have to add read groups to this file. There is no formal definition of what a 'read group' is, however in practice this term refers to a set of reads that are generated from a single run of a sequencing instrument.
 
 Some programs require read groups to be present in the BAM files.
@@ -62,12 +62,12 @@ java -jar $EBROOTPICARD/picard.jar \
                 RGPU=@SRR7774156.1
 ```
 
-## Step 9: Index the picard output
+## Step 10: Index the picard output
 ```
 samtools index Final_SRR7774156_sorted_read_groups.bam
 ```
 
-## Step 10: Remove and Sort Duplicates
+## Step 11: Remove and Sort Duplicates
 GATK has a combined tool to mark and sort duplicates called MarkDuplicateSpark tool. The sorts and marks duplicates based on query name and is different from Picard MarkDuplicate tool as it is coordinate sorted.
 
 Usage:
@@ -85,7 +85,7 @@ gatk MarkDuplicatesSpark \
 # Index your bam file
 samtools index Final_SRR7774156_sorted_dup_reads.bam
 ```
-## Step 11: Alignment Matrices using Picard
+## Step 12: Alignment Matrices using Picard
 Here, we will use the .bam file generated in above step and the Reference Genome used in BWA step to generate alignment and insert size metrices.
 
 Usage:
@@ -101,7 +101,7 @@ java -jar $EBROOTPICARD/picard.jar CollectAlignmentSummaryMetrics \
         OUTPUT=Final_SRR7774156_Alignment_metrics.txt
 ```
 
-## Step 12: Calling Variant
+## Step 13: Calling Variant
 The first time we call variants to use it as an input for "Base Recalibration"
 
 Usage:
