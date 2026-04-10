@@ -123,3 +123,127 @@ gatk HaplotypeCaller \
 ```
 
 ## Homework: Run the whole thing with your numbered file and update on Github Wiki
+
+## Step 14: Extracting SNPs and Indels
+Separate out Indels and SNPs for further processing
+
+Usage:
+
+Input: Variant_raw.vcf; Reference Genome
+
+Output: SNP_raw.vcf, Indel_raw.vcf
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -V SRR7774156_Variant_raw.vcf \
+        -select-type SNP \
+        -O SRR7774156_SNP_raw.vcf
+
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -V SRR7774156_Variant_raw.vcf \
+        -select-type INDEL \
+        -O SRR7774156_Indel_raw.vcf
+```
+
+## Step 15: Filter SNPs and Indels
+The filter parameters used here are default recommended by Broad Institute.
+
+Usage:
+
+Input: SNP_raw.vcf; Indel_raw.vcf; Reference Genome
+
+Output: SNP_filtered.vcf, Indel_filtered.vcf
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -V SRR7774156_SNP_raw.vcf \
+        -O SRR7774156_SNP_filtered.vcf \
+        -filter-name "QD_filter" -filter "QD < 2.0" \
+        -filter-name "FS_filter" -filter "FS > 60.0" \
+        -filter-name "MQ_filter" -filter "MQ < 40.0" \
+        -filter-name "SOR_filter" -filter "SOR > 4.0"
+
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -V SRR7774156_Indel_raw.vcf \
+        -O SRR7774156_Indel_filtered.vcf \
+        -filter-name "QD_filter" -filter "QD < 2.0" \
+        -filter-name "FS_filter" -filter "FS > 200.0" \
+        -filter-name "SOR_filter" -filter "SOR > 10.0"
+```
+
+## Step 16: Remove Filtered Variants
+Only Keep variants that passed our filter.
+
+Usage:
+
+Input: SNP_filtered.vcf, Indel_filtered.vcf
+
+Output: BR_SNP_filtered.vcf, BR_Indel_filtered.vcf
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        --exclude-filtered \
+        -V SRR7774156_SNP_filtered.vcf \
+        -O SRR7774156_BR_SNP_filtered.vcf
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        --exclude-filtered \
+        -V SRR7774156_Indel_filtered.vcf \
+        -O SRR7774156_BR_Indel_filtered.vcf
+```
+
+## Step 17: Base Recalibration
+Recalibrate Base quality predicted by the sequencing machine.
+
+Usage:
+
+Input: BR_SNP_filtered.vcf; BR_Indel_filtered.vcf; Reference Genome; Sample_sorted_dup_reads.bam
+
+Output: Recalibration_data.table
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk BaseRecalibrator \
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -I SRR7774156_sorted_dup_reads.bam \
+        --known-sites SRR7774156_BR_SNP_filtered.vcf \
+        --known-sites SRR7774156_BR_Indel_filtered.vcf \
+        -O SRR7774156_Recalibration_data.table
+```
+## Step 18: Apply Base Recalibration
+Recalibrate BAM file for variant calling
+
+Usage:
+
+Input: Recalibration_data.table; Reference Genome; Sample_sorted_dup_reads.bam
+
+Output: BR_reads.bam
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk ApplyBQSR \
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -I SRR7774156_sorted_dup_reads.bam \
+        -bqsr SRR7774156_Recalibration_data.table \
+        -O SRR7774156_BR_reads.bam
+```
+
+## Step 19: Variant Calling
+
+Usage:
+
+Input: BR_reads.bam; Reference Genome
+
+Output: BR_Variant_raw.vcf
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk HaplotypeCaller \
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -I SRR7774156_BR_reads.bam \
+        -O SRR7774156_BR_Variant_raw.g.vcf \
+        -ERC GVCF
+```
