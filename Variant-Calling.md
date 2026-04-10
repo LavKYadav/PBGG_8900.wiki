@@ -134,14 +134,14 @@ Input: Variant_raw.vcf; Reference Genome
 Output: SNP_raw.vcf, Indel_raw.vcf
 
 ```
-/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+gatk SelectVariants \
         -R Tcacao_523_v2.Chrom.0.fa \
         -V Final_SRR7774156_Variant_raw.vcf \
         -select-type SNP \
         -O Final_SRR7774156_SNP_raw.vcf
 
 
-/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+gatk SelectVariants \
         -R Tcacao_523_v2.Chrom.0.fa \
         -V Final_SRR7774156_Variant_raw.vcf \
         -select-type INDEL \
@@ -158,7 +158,7 @@ Input: SNP_raw.vcf; Indel_raw.vcf; Reference Genome
 Output: SNP_filtered.vcf, Indel_filtered.vcf
 
 ```
-/pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
+gatk VariantFiltration \
         -R Tcacao_523_v2.Chrom.0.fa \
         -V Final_SRR7774156_SNP_raw.vcf \
         -O Final_SRR7774156_SNP_filtered.vcf \
@@ -168,7 +168,7 @@ Output: SNP_filtered.vcf, Indel_filtered.vcf
         -filter-name "SOR_filter" -filter "SOR > 4.0"
 
 
-/pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
+gatk VariantFiltration \
         -R Tcacao_523_v2.Chrom.0.fa \
         -V Final_SRR7774156_INDEL_raw.vcf \
         -O Final_SRR7774156_INDEL_filtered.vcf \
@@ -187,12 +187,12 @@ Input: SNP_filtered.vcf, Indel_filtered.vcf
 Output: BR_SNP_filtered.vcf, BR_Indel_filtered.vcf
 
 ```
-/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+gatk SelectVariants \
         --exclude-filtered \
         -V Final_SRR7774156_SNP_filtered.vcf \
         -O Final_SRR7774156_BR_SNP_filtered.vcf
 
-/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+gatk SelectVariants \
         --exclude-filtered \
         -V Final_SRR7774156_INDEL_filtered.vcf \
         -O Final_SRR7774156_BR_INDEL_filtered.vcf
@@ -208,7 +208,7 @@ Input: BR_SNP_filtered.vcf; BR_Indel_filtered.vcf; Reference Genome; Sample_sort
 Output: Recalibration_data.table
 
 ```
-/pickett_centaur/software/gatk-4.2.6.1/gatk BaseRecalibrator \
+gatk BaseRecalibrator \
         -R Tcacao_523_v2.Chrom.0.fa \
         -I Final_SRR7774156_sorted_dup_reads.bam \
         --known-sites SRR7774156_BR_SNP_filtered.vcf \
@@ -225,7 +225,7 @@ Input: Recalibration_data.table; Reference Genome; Sample_sorted_dup_reads.bam
 Output: BR_reads.bam
 
 ```
-/pickett_centaur/software/gatk-4.2.6.1/gatk ApplyBQSR \
+gatk ApplyBQSR \
         -R Tcacao_523_v2.Chrom.0.fa \
         -I Final_SRR7774156_sorted_dup_reads.bam \
         -bqsr Final_SRR7774156_Recalibration_data.table \
@@ -241,7 +241,7 @@ Input: BR_reads.bam; Reference Genome
 Output: BR_Variant_raw.vcf
 
 ```
-/pickett_centaur/software/gatk-4.2.6.1/gatk HaplotypeCaller \
+gatk HaplotypeCaller \
         -R Tcacao_523_v2.Chrom.0.fa \
         -I Final_SRR7774156_BR_reads.bam \
         -O Final_SRR7774156_BR_Variant_raw.g.vcf \
