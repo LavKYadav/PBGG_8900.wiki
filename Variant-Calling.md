@@ -135,17 +135,17 @@ Output: SNP_raw.vcf, Indel_raw.vcf
 
 ```
 /pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
-        -R Theobroma_cacao_criollo_chr.v2.0.fna \
-        -V SRR7774156_Variant_raw.vcf \
+        -R Tcacao_523_v2.Chrom.0.fa \
+        -V Final_SRR7774156_Variant_raw.vcf \
         -select-type SNP \
-        -O SRR7774156_SNP_raw.vcf
+        -O Final_SRR7774156_SNP_raw.vcf
 
 
 /pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
-        -R Theobroma_cacao_criollo_chr.v2.0.fna \
-        -V SRR7774156_Variant_raw.vcf \
+        -R Tcacao_523_v2.Chrom.0.fa \
+        -V Final_SRR7774156_Variant_raw.vcf \
         -select-type INDEL \
-        -O SRR7774156_Indel_raw.vcf
+        -O Final_SRR7774156_INDEL_raw.vcf
 ```
 
 ## Step 15: Filter SNPs and Indels
@@ -159,9 +159,9 @@ Output: SNP_filtered.vcf, Indel_filtered.vcf
 
 ```
 /pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
-        -R Theobroma_cacao_criollo_chr.v2.0.fna \
-        -V SRR7774156_SNP_raw.vcf \
-        -O SRR7774156_SNP_filtered.vcf \
+        -R Tcacao_523_v2.Chrom.0.fa \
+        -V Final_SRR7774156_SNP_raw.vcf \
+        -O Final_SRR7774156_SNP_filtered.vcf \
         -filter-name "QD_filter" -filter "QD < 2.0" \
         -filter-name "FS_filter" -filter "FS > 60.0" \
         -filter-name "MQ_filter" -filter "MQ < 40.0" \
@@ -169,9 +169,9 @@ Output: SNP_filtered.vcf, Indel_filtered.vcf
 
 
 /pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \
-        -R Theobroma_cacao_criollo_chr.v2.0.fna \
-        -V SRR7774156_Indel_raw.vcf \
-        -O SRR7774156_Indel_filtered.vcf \
+        -R Tcacao_523_v2.Chrom.0.fa \
+        -V Final_SRR7774156_INDEL_raw.vcf \
+        -O Final_SRR7774156_INDEL_filtered.vcf \
         -filter-name "QD_filter" -filter "QD < 2.0" \
         -filter-name "FS_filter" -filter "FS > 200.0" \
         -filter-name "SOR_filter" -filter "SOR > 10.0"
@@ -189,13 +189,13 @@ Output: BR_SNP_filtered.vcf, BR_Indel_filtered.vcf
 ```
 /pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
         --exclude-filtered \
-        -V SRR7774156_SNP_filtered.vcf \
-        -O SRR7774156_BR_SNP_filtered.vcf
+        -V Final_SRR7774156_SNP_filtered.vcf \
+        -O Final_SRR7774156_BR_SNP_filtered.vcf
 
 /pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
         --exclude-filtered \
-        -V SRR7774156_Indel_filtered.vcf \
-        -O SRR7774156_BR_Indel_filtered.vcf
+        -V Final_SRR7774156_INDEL_filtered.vcf \
+        -O Final_SRR7774156_BR_INDEL_filtered.vcf
 ```
 
 ## Step 17: Base Recalibration
@@ -209,11 +209,11 @@ Output: Recalibration_data.table
 
 ```
 /pickett_centaur/software/gatk-4.2.6.1/gatk BaseRecalibrator \
-        -R Theobroma_cacao_criollo_chr.v2.0.fna \
-        -I SRR7774156_sorted_dup_reads.bam \
+        -R Tcacao_523_v2.Chrom.0.fa \
+        -I Final_SRR7774156_sorted_dup_reads.bam \
         --known-sites SRR7774156_BR_SNP_filtered.vcf \
         --known-sites SRR7774156_BR_Indel_filtered.vcf \
-        -O SRR7774156_Recalibration_data.table
+        -O Final_SRR7774156_Recalibration_data.table
 ```
 ## Step 18: Apply Base Recalibration
 Recalibrate BAM file for variant calling
@@ -226,10 +226,10 @@ Output: BR_reads.bam
 
 ```
 /pickett_centaur/software/gatk-4.2.6.1/gatk ApplyBQSR \
-        -R Theobroma_cacao_criollo_chr.v2.0.fna \
-        -I SRR7774156_sorted_dup_reads.bam \
-        -bqsr SRR7774156_Recalibration_data.table \
-        -O SRR7774156_BR_reads.bam
+        -R Tcacao_523_v2.Chrom.0.fa \
+        -I Final_SRR7774156_sorted_dup_reads.bam \
+        -bqsr Final_SRR7774156_Recalibration_data.table \
+        -O Final_SRR7774156_BR_reads.bam
 ```
 
 ## Step 19: Variant Calling
@@ -242,8 +242,8 @@ Output: BR_Variant_raw.vcf
 
 ```
 /pickett_centaur/software/gatk-4.2.6.1/gatk HaplotypeCaller \
-        -R Theobroma_cacao_criollo_chr.v2.0.fna \
-        -I SRR7774156_BR_reads.bam \
-        -O SRR7774156_BR_Variant_raw.g.vcf \
+        -R Tcacao_523_v2.Chrom.0.fa \
+        -I Final_SRR7774156_BR_reads.bam \
+        -O Final_SRR7774156_BR_Variant_raw.g.vcf \
         -ERC GVCF
 ```
