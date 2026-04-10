@@ -211,8 +211,8 @@ Output: Recalibration_data.table
 gatk BaseRecalibrator \
         -R Tcacao_523_v2.Chrom.0.fa \
         -I Final_SRR7774156_sorted_dup_reads.bam \
-        --known-sites SRR7774156_BR_SNP_filtered.vcf \
-        --known-sites SRR7774156_BR_INDEL_filtered.vcf \
+        --known-sites Final_SRR7774156_BR_SNP_filtered.vcf \
+        --known-sites Final_SRR7774156_BR_INDEL_filtered.vcf \
         -O Final_SRR7774156_Recalibration_data.table
 ```
 ## Step 18: Apply Base Recalibration
