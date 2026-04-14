@@ -247,3 +247,87 @@ gatk HaplotypeCaller \
         -O Final_SRR7774156_BR_Variant_raw.g.vcf \
         -ERC GVCF
 ```
+## Step 20: Joint Genotyping
+## Merge VCFs
+Here, we merge all the sample vcf files into one. It is recommended to run GenomicsDBImport per chromosome and then combine all the resulting vcf's with picard tools. Here's is an example with Chr1. For and while loop comes in handy here.
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk GenomicsDBImport \
+         -V /pickett_shared/teaching/EPP531_May2022/analyses/gvcf_files/SRR.g.vcf.gz \
+         -V /pickett_shared/teaching/EPP531_May2022/analyses/gvcf_files/SRR.g.vcf.gz \
+         -V /pickett_shared/teaching/EPP531_May2022/analyses/gvcf_files/SRR.g.vcf.gz \
+         --genomicsdb-workspace-path my_database_chrUn_random \
+         -L chrUn_random
+```
+
+## Genotype GVCFs
+This command does joint genotyping.  It will look at the available information for each site from both variant and non-variant alleles across all samples, and will produce a VCF file containing only the sites that it found to be variant in at least one sample.
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk GenotypeGVCFs \
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -V gendb://my_database_chrUn_random \
+        -O ChrUn_random_BR_Variant_raw.vcf
+
+```
+
+## Merge all chromosome level VCF file using Picard tools
+```
+java -jar /pickett_centaur/software/picard-2.27.1/picard.jar GatherVcfs \
+        I=Chr1_BR_Variant_raw.vcf \
+        I=Chr2_BR_Variant_raw.vcf \
+        I=Chr3_BR_Variant_raw.vcf \
+        I=Chr4_BR_Variant_raw.vcf \
+        I=Chr5_BR_Variant_raw.vcf \
+        I=Chr6_BR_Variant_raw.vcf \
+        I=Chr7_BR_Variant_raw.vcf \
+        I=Chr8_BR_Variant_raw.vcf \
+        I=Chr9_BR_Variant_raw.vcf \
+        I=Chr10_BR_Variant_raw.vcf \
+        I=ChrUn_random_BR_Variant_raw.vcf \
+        O=All_merged_final.vcf
+```
+
+## Step 21: Re-extract SNPs and Indels
+Usage:
+
+Input: BR_Variant_raw.vcf; Reference Genome
+
+Output: BR_SNP_raw.vcf; BR_Indels_raw.vcf
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -V All_merged_final.vcf \
+        -select-type SNP \
+        -O All_merged_final_SNP_raw.vcf
+/pickett_centaur/software/gatk-4.2.6.1/gatk SelectVariants \
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -V All_merged_final.vcf \
+        -select-type INDEL \
+        -O All_merged_final_Indels_raw.vcf
+```
+
+## Step 22: Re-filter SNPs and Indels
+Usage:
+
+Input: BR_SNP_raw.vcf; BR_Indels_raw.vcf; Reference Genome
+
+Output: SNP_Filtered_Final.vcf; Indel_Filtered_Final.vcf
+
+```
+/pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \      
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -V All_merged_final_SNP_raw.vcf \
+        -O All_SNP_Filtered_Final.vcf \
+        -filter-name "QD_filter" -filter "QD < 2.0" \
+        -filter-name "FS_filter" -filter "FS > 60.0" \
+        -filter-name "MQ_filter" -filter "MQ < 40.0" \
+        -filter-name "SOR_filter" -filter "SOR > 4.0"
+
+/pickett_centaur/software/gatk-4.2.6.1/gatk VariantFiltration \        
+        -R Theobroma_cacao_criollo_chr.v2.0.fna \
+        -V All_merged_final_Indels_raw.vcf\
+        -O All_Indel_Filtered_Final.vcf \
+        -filter-name "QD_filter" -filter "QD < 2.0" \
+        -filter-name "FS_filter" -filter "FS > 200.0" \
+        -filter-name "SOR_filter" -filter "SOR > 10.0"
+```
