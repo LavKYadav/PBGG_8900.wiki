@@ -306,20 +306,6 @@ gatk SelectVariants \
 ## Step 22: Re-filter SNPs and Indels
 
 ```
-gatk VariantFiltration \      
-        -R Theobroma_cacao_criollo_chr.v2.0.fna \
-        -V All_merged_final_SNP_raw.vcf \
-        -O All_SNP_Filtered_Final.vcf \
-        -filter-name "QD_filter" -filter "QD < 2.0" \
-        -filter-name "FS_filter" -filter "FS > 60.0" \
-        -filter-name "MQ_filter" -filter "MQ < 40.0" \
-        -filter-name "SOR_filter" -filter "SOR > 4.0"
-
-gatk VariantFiltration \        
-        -R Theobroma_cacao_criollo_chr.v2.0.fna \
-        -V All_merged_final_Indels_raw.vcf\
-        -O All_Indel_Filtered_Final.vcf \
-        -filter-name "QD_filter" -filter "QD < 2.0" \
-        -filter-name "FS_filter" -filter "FS > 200.0" \
-        -filter-name "SOR_filter" -filter "SOR > 10.0"
+Follow Step 15 and run it again.
 ```
+## Step 23: SnpEff
