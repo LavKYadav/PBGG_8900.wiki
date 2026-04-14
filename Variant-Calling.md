@@ -260,15 +260,15 @@ You can also make a list of chromosomes.
 gatk GenomicsDBImport \
          --genomicsdb-workspace-path my_database \
          --intervals Chromosome_1
-         --intervals Chromosome_1
-         --intervals Chromosome_1
-         --intervals Chromosome_1
-         --intervals Chromosome_1
-         --intervals Chromosome_1
-         --intervals Chromosome_1
-         --intervals Chromosome_1
-         --intervals Chromosome_1
-         --intervals Chromosome_1
+         --intervals Chromosome_2
+         --intervals Chromosome_3
+         --intervals Chromosome_4
+         --intervals Chromosome_5
+         --intervals Chromosome_6
+         --intervals Chromosome_7
+         --intervals Chromosome_8
+         --intervals Chromosome_9
+         --intervals Chromosome_10
          --variant Final_SRR7774156_BR_Variant_raw.g.vcf
          --variant Final_SRR7774157_BR_Variant_raw.g.vcf
 ```
